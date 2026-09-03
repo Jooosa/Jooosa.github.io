@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[YOUR NAME] — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  HOW TO EDIT THIS FILE
+  ============================================================
+  Search for "EDIT:" comments to find every spot to swap in
+  your own info — name, links, projects, jobs, skills.
+
+  Concept: the portfolio reads like a live API — each section
+  is a request/response pair (GET /about, GET /projects, etc).
+  Feel free to reorder or drop sections; each is self-contained.
+  ============================================================
+-->
+
+<style>
+  :root {
+    --bg: #12151B;
+    --panel: #1A1E26;
+    --border: #2A303C;
+    --ink: #E7E9EC;
+    --muted: #8B92A0;
+    --get: #5FA8E3;
+    --post: #5FBF80;
+    --status-ok: #5FBF80;
+    --warn: #E3A65F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--get); text-decoration: none; }
+  a:hover { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--get); outline-offset: 3px; }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  .sheet { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- TOP BAR ---------- */
+
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(18, 21, 27, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+  }
+
+  .topbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .base-url {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .nav-pills a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--muted);
+    display: inline-flex;
+    gap: 5px;
+    align-items: baseline;
+  }
+
+  .nav-pills a:hover { color: var(--ink); }
+  .nav-pills .m-get { color: var(--get); font-weight: 600; }
+  .nav-pills .m-post { color: var(--post); font-weight: 600; }
+
+  /* ---------- HERO ---------- */
+
+  .hero { padding: 64px 0 48px 0; }
+
+  .cmd-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .cursor {
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    color: var(--get);
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-name {
+    font-size: clamp(2.2rem, 5.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .hero-role {
+    margin-top: 8px;
+    font-size: 1.1rem;
+    color: var(--get);
+    font-weight: 500;
+  }
+
+  .hero-pitch {
+    margin-top: 16px;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .status-line {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--status-ok);
+    box-shadow: 0 0 0 3px rgba(95, 191, 128, 0.15);
+  }
+
+  .quicklinks {
+    margin-top: 22px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+  }
+
+  /* ---------- ENDPOINT SECTIONS ---------- */
+
+  .endpoint { padding: 44px 0; scroll-margin-top: 70px; }
+
+  .endpoint-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.92rem;
+  }
+
+  .method { font-weight: 600; }
+  .method.get { color: var(--get); }
+  .method.post { color: var(--post); }
+
+  .path { color: var(--ink); }
+
+  .leader {
+    flex: 1;
+    border-bottom: 1px dotted var(--border);
+    margin: 0 4px;
+    transform: translateY(-4px);
+  }
+
+  .status { font-size: 0.78rem; }
+  .status.ok { color: var(--status-ok); }
+  .status.pending { color: var(--warn); }
+
+  .response-panel {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 26px;
+  }
+
+  .response-panel .brace {
+    position: absolute;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--border);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .brace.top { top: 10px; left: 12px; }
+  .brace.bottom { bottom: 10px; right: 12px; }
+
+  .response-panel p { max-width: 60ch; color: var(--ink); }
+  .response-panel p + p { margin-top: 12px; }
+
+  .field-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ---------- SKILLS ---------- */
+
+  .skills-fields { display: grid; gap: 20px; }
+  .skills-fields .field + .field { margin-top: 4px; }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.02);
+  }
+
+  /* ---------- PROJECTS ---------- */
+
+  .project-item + .project-item { margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--border); }
+
+  .project-index {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--get);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .project-name { font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
+
+  .project-desc { color: var(--muted); max-width: 58ch; margin-bottom: 12px; }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+  .project-links {
+    display: flex;
+    gap: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+
+  .exp-item + .exp-item { margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--border); }
+
+  .exp-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .exp-title { font-weight: 600; }
+
+  .exp-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .exp-notes { color: var(--muted); max-width: 58ch; }
+
+  /* ---------- CONTACT ---------- */
+
+  .request-body { position: relative; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+  }
+
+  .contact-field .field-key { margin-bottom: 4px; }
+  .contact-field a, .contact-field span.value { font-size: 0.98rem; color: var(--ink); }
+  .contact-field a:hover { color: var(--get); }
+
+  footer.foot {
+    padding: 40px 0 60px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+
+  @media (max-width: 600px) {
+    .sheet, .topbar-inner { padding-left: 18px; padding-right: 18px; }
+    .leader { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="base-url"><!-- EDIT: your domain or name --> yourname.dev</span>
+    <nav class="nav-pills">
+      <a href="#about"><span class="m-get">GET</span>/about</a>
+      <a href="#skills"><span class="m-get">GET</span>/skills</a>
+      <a href="#projects"><span class="m-get">GET</span>/projects</a>
+      <a href="#experience"><span class="m-get">GET</span>/experience</a>
+      <a href="#contact"><span class="m-post">POST</span>/contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="cmd-line">$ curl yourname.dev/api/profile<span class="cursor">_</span></div>
+
+    <h1 class="hero-name"><!-- EDIT: your name -->Jordan Rivers</h1>
+    <p class="hero-role"><!-- EDIT: your role -->Backend Engineer — Distributed Systems</p>
+    <p class="hero-pitch">
+      <!-- EDIT: one sentence, what you build and for whom -->
+      I build reliable backend systems that hold up under real traffic, mostly in Go and Python.
+    </p>
+
+    <div class="status-line"><span class="dot"></span> connection established — 200 OK</div>
+
+    <div class="quicklinks">
+      <!-- EDIT: replace with your real links -->
+      <a href="mailto:you@example.com">[ email ]</a>
+      <a href="https://github.com/yourhandle" target="_blank" rel="noopener">[ github ]</a>
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">[ linkedin ]</a>
+      <a href="/resume.pdf" target="_blank" rel="noopener">[ resume ]</a>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="endpoint">
+    <div class="endpoint-head">
+      <span class="method get">GET</span><span class="path">/about</span>
+      <span class="leader"></span>
+      <span class="status ok">200 OK</span>
+    </div>
+    <div class="response-panel">
+      <span class="brace top">{</span>
+      <!-- EDIT: 2-3 sentences, skip resume-speak, add one specific human detail -->
+      <p>I got into backend work because I liked the idea that most of the job is invisible — if I'm doing it right, nobody ever notices. Outside of work I'm slowly building a home automation setup that has, so far, mostly automated the process of debugging itself.</p>
+      <p><!-- EDIT: optional second line, e.g. what you're looking for -->Currently looking for roles where I can work close to the data layer.</p>
+      <span class="brace bottom">}</span>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="endpoint">
+    <div class="endpoint-head">
+      <span class="method get">GET</span><span class="path">/skills</span>
+      <span class="leader"></span>
+      <span class="status ok">200 OK</span>
+    </div>
+    <div class="response-panel">
+      <span class="brace top">{</span>
+      <div class="skills-fields">
+        <div class="field">
+          <span class="field-key">languages:</span>
+          <!-- EDIT: your languages -->
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Go</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-key">tools:</span>
+          <!-- EDIT: your tools/frameworks -->
+          <div class="tag-list">
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Redis</span>
+            <span class="tag">AWS</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-key">practice:</span>
+          <!-- EDIT: process/soft skills -->
+          <div class="tag-list">
+            <span class="tag">Code review</span>
+            <span class="tag">System design</span>
+            <span class="tag">Mentoring</span>
+          </div>
+        </div>
+      </div>
+      <span class="brace bottom">}</span>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="endpoint">
+    <div class="endpoint-head">
+      <span class="method get">GET</span><span class="path">/projects</span>
+      <span class="leader"></span>
+      <span class="status ok">200 OK</span>
+    </div>
+    <div class="response-panel">
+      <span class="brace top">{</span>
+
+      <!-- EDIT: duplicate .project-item for each project (2-4 total) -->
+      <div class="project-item">
+        <span class="project-index">[0]</span>
+        <div class="project-name">[Project Name]</div>
+        <p class="project-desc">A queue-based job scheduler that cut background-task latency by 40% for a team processing ~2M events/day.</p>
+        <div class="project-stack">
+          <span class="tag">Go</span>
+          <span class="tag">Redis</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">[ repo ]</a>
+          <a href="#" target="_blank" rel="noopener">[ demo ]</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <span class="project-index">[1]</span>
+        <div class="project-name">[Project Name]</div>
+        <p class="project-desc">[Describe what it does and the outcome, one to two sentences.]</p>
+        <div class="project-stack">
+          <span class="tag">[Tech]</span>
+          <span class="tag">[Tech]</span>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">[ repo ]</a>
+        </div>
+      </div>
+
+      <span class="brace bottom">}</span>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="endpoint">
+    <div class="endpoint-head">
+      <span class="method get">GET</span><span class="path">/experience</span>
+      <span class="leader"></span>
+      <span class="status ok">200 OK</span>
+    </div>
+    <div class="response-panel">
+      <span class="brace top">{</span>
+
+      <!-- EDIT: one .exp-item per role, most recent first -->
+      <div class="exp-item">
+        <div class="exp-head">
+          <span class="exp-title">Backend Engineer, [Company]</span>
+          <span class="exp-period">2024 — present</span>
+        </div>
+        <p class="exp-notes">Owned the payments service end to end; reduced checkout failures by 18% through better retry handling.</p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <span class="exp-title">Software Engineer, [Company]</span>
+          <span class="exp-period">2022 — 2024</span>
+        </div>
+        <p class="exp-notes">[Scope of the role, plus one concrete result.]</p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <span class="exp-title">Junior Developer, [Company]</span>
+          <span class="exp-period">2020 — 2022</span>
+        </div>
+        <p class="exp-notes">[Scope of the role, plus one concrete result.]</p>
+      </div>
+
+      <span class="brace bottom">}</span>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="endpoint">
+    <div class="endpoint-head">
+      <span class="method post">POST</span><span class="path">/contact</span>
+      <span class="leader"></span>
+      <span class="status pending">awaiting request</span>
+    </div>
+    <div class="response-panel request-body">
+      <span class="brace top">{</span>
+      <p style="color: var(--muted); max-width: 52ch; margin-bottom: 18px;">
+        <!-- EDIT: one line inviting contact -->
+        Open to backend and infrastructure roles — reach out directly, no form needed.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-field">
+          <span class="field-key">email:</span>
+          <a href="mailto:you@example.com">you@example.com</a>
+        </div>
+        <div class="contact-field">
+          <span class="field-key">github:</span>
+          <a href="https://github.com/yourhandle" target="_blank" rel="noopener">github.com/yourhandle</a>
+        </div>
+        <div class="contact-field">
+          <span class="field-key">linkedin:</span>
+          <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">linkedin.com/in/yourhandle</a>
+        </div>
+        <div class="contact-field">
+          <span class="field-key">location:</span>
+          <span class="value"><!-- EDIT: city or "remote" -->remote</span>
+        </div>
+      </div>
+      <span class="brace bottom">}</span>
+    </div>
+  </section>
+
+  <footer class="foot">// build: 2026 — last deployed by [YOUR NAME]</footer>
+
+</div>
+
+</body>
+</html>
