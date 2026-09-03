@@ -6,657 +6,584 @@
 <title>[Joosa Lind] — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-
-
 <style>
-  :root {
-    --bg: #12151B;
-    --panel: #1A1E26;
-    --border: #2A303C;
-    --ink: #E7E9EC;
-    --muted: #8B92A0;
-    --get: #5FA8E3;
-    --post: #5FBF80;
-    --status-ok: #5FBF80;
-    --warn: #E3A65F;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: var(--ink);
-    font-family: 'Space Grotesk', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  .bg-glow {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .bg-glow span {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.16;
-  }
-
-  .bg-glow .g1 {
-    width: 420px; height: 420px;
-    background: var(--get);
-    top: -120px; left: -80px;
-    animation: drift1 22s ease-in-out infinite alternate;
-  }
-
-  .bg-glow .g2 {
-    width: 380px; height: 380px;
-    background: var(--post);
-    bottom: -140px; right: -100px;
-    animation: drift2 26s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift1 {
-    to { transform: translate(60px, 40px); }
-  }
-  @keyframes drift2 {
-    to { transform: translate(-50px, -30px); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bg-glow .g1, .bg-glow .g2 { animation: none; }
-  }
-
-  a { color: var(--get); text-decoration: none; }
-  a:hover { color: var(--ink); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--get); outline-offset: 3px; }
-
-  .mono { font-family: 'IBM Plex Mono', monospace; }
-
-  .sheet { max-width: 780px; margin: 0 auto; padding: 0 28px; }
-
-  /* ---------- TOP BAR ---------- */
-
-  .topbar {
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    background: rgba(18, 21, 27, 0.92);
-    backdrop-filter: blur(6px);
-    z-index: 10;
-  }
-
-  .topbar-inner {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 16px 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .base-url {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .nav-pills {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .nav-pills a {
-    position: relative;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--muted);
-    display: inline-flex;
-    gap: 5px;
-    align-items: baseline;
-    padding-bottom: 3px;
-  }
-
-  .nav-pills a::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: 0;
-    height: 1px;
-    width: 0;
-    background: currentColor;
-    transition: width 0.25s ease;
-  }
-
-  .nav-pills a:hover::after { width: 100%; }
-  .nav-pills a:hover { color: var(--ink); }
-  .nav-pills .m-get { color: var(--get); font-weight: 600; }
-  .nav-pills .m-post { color: var(--post); font-weight: 600; }
-
-  /* ---------- HERO ---------- */
-
-  .hero { padding: 64px 0 48px 0; }
-
-  .cmd-line {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-bottom: 22px;
-  }
-
-  .cursor {
-    display: inline-block;
-    animation: blink 1s step-end infinite;
-    color: var(--get);
-  }
-
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .hero-name {
-    font-size: clamp(2.2rem, 5.6vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .hero-role {
-    margin-top: 8px;
-    font-size: 1.1rem;
-    color: var(--get);
-    font-weight: 500;
-  }
-
-  .hero-pitch {
-    margin-top: 16px;
-    max-width: 56ch;
-    color: var(--muted);
-    font-size: 1rem;
-  }
-
-  .status-line {
-    margin-top: 24px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .dot {
-    position: relative;
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--status-ok);
-  }
-
-  .dot::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1px solid var(--status-ok);
-    animation: ping 2.2s ease-out infinite;
-  }
-
-  @keyframes ping {
-    0% { transform: scale(0.6); opacity: 0.8; }
-    100% { transform: scale(1.8); opacity: 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .dot::after { animation: none; display: none; }
-  }
-
-  .quicklinks {
-    margin-top: 22px;
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.82rem;
-  }
-
-  /* ---------- ENDPOINT SECTIONS ---------- */
-
-  .endpoint { padding: 44px 0; scroll-margin-top: 70px; }
-
-  .endpoint-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 16px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.92rem;
-  }
-
-  .method { font-weight: 600; }
-  .method.get { color: var(--get); }
-  .method.post { color: var(--post); }
-
-  .path { color: var(--ink); }
-
-  .leader {
-    flex: 1;
-    border-bottom: 1px dotted var(--border);
-    margin: 0 4px;
-    transform: translateY(-4px);
-  }
-
-  .response-panel {
-    position: relative;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 24px 26px;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease;
-  }
-
-  .response-panel.loaded {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .endpoint[data-accent="get"] .response-panel.loaded { border-color: rgba(95, 168, 227, 0.35); }
-  .endpoint[data-accent="post"] .response-panel.loaded { border-color: rgba(95, 191, 128, 0.35); }
-
-  .status {
-    font-size: 0.78rem;
-    transition: opacity 0.2s ease;
-  }
-  .status.ok { color: var(--status-ok); }
-  .status.pending { color: var(--warn); }
-  .status.loading { color: var(--muted); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .response-panel { opacity: 1; transform: none; transition: none; }
-  }
-
-  .response-panel .brace {
-    position: absolute;
-    font-family: 'IBM Plex Mono', monospace;
-    color: var(--border);
-    font-size: 1.4rem;
-    line-height: 1;
-  }
-  .brace.top { top: 10px; left: 12px; }
-  .brace.bottom { bottom: 10px; right: 12px; }
-
-  .response-panel p { max-width: 60ch; color: var(--ink); }
-  .response-panel p + p { margin-top: 12px; }
-
-  .field-key {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--muted);
-    margin-bottom: 8px;
-    display: block;
-  }
-
-  /* ---------- SKILLS ---------- */
-
-  .skills-fields { display: grid; gap: 20px; }
-  .skills-fields .field + .field { margin-top: 4px; }
-
-  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  .tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 4px;
-    color: var(--ink);
-    background: rgba(255,255,255,0.02);
-    transition: border-color 0.2s ease, transform 0.15s ease;
-  }
-
-  .tag:hover {
-    border-color: var(--get);
-    transform: translateY(-1px);
-  }
-
-  /* ---------- PROJECTS ---------- */
-
-  .project-item { border-radius: 5px; padding: 10px; margin: -10px; transition: background 0.2s ease; }
-  .project-item:hover { background: rgba(255,255,255,0.025); }
-  .project-item + .project-item { margin-top: 16px; padding-top: 26px; border-top: 1px dashed var(--border); }
-
-  .project-index {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--get);
-    margin-bottom: 6px;
-    display: block;
-  }
-
-  .project-name { font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
-
-  .project-desc { color: var(--muted); max-width: 58ch; margin-bottom: 12px; }
-
-  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-
-  .project-links {
-    display: flex;
-    gap: 16px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
-  }
-
-  /* ---------- EXPERIENCE ---------- */
-
-  .exp-item + .exp-item { margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--border); }
-
-  .exp-head {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-
-  .exp-title { font-weight: 600; }
-
-  .exp-period {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .exp-notes { color: var(--muted); max-width: 58ch; }
-
-  /* ---------- CONTACT ---------- */
-
-  .request-body { position: relative; }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-  }
-
-  .contact-field .field-key { margin-bottom: 4px; }
-  .contact-field a, .contact-field span.value { font-size: 0.98rem; color: var(--ink); }
-  .contact-field a:hover { color: var(--get); }
-
-  footer.foot {
-    padding: 40px 0 60px 0;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cursor { animation: none; }
-  }
-
-  @media (max-width: 600px) {
-    .sheet, .topbar-inner { padding-left: 18px; padding-right: 18px; }
-    .leader { display: none; }
-  }
+:root {
+--bg: #12151B;
+--panel: #1A1E26;
+--border: #2A303C;
+--ink: #E7E9EC;
+--muted: #8B92A0;
+--get: #5FA8E3;
+--post: #5FBF80;
+--status-ok: #5FBF80;
+--warn: #E3A65F;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+background-color: var(--bg);
+background-image:
+radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+background-size: 24px 24px;
+color: var(--ink);
+font-family: 'Space Grotesk', sans-serif;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+position: relative;
+overflow-x: hidden;
+}
+.bg-glow {
+position: fixed;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+overflow: hidden;
+}
+.bg-glow span {
+position: absolute;
+border-radius: 50%;
+filter: blur(90px);
+opacity: 0.16;
+}
+.bg-glow .g1 {
+width: 420px; height: 420px;
+background: var(--get);
+top: -120px; left: -80px;
+animation: drift1 22s ease-in-out infinite alternate;
+}
+.bg-glow .g2 {
+width: 380px; height: 380px;
+background: var(--post);
+bottom: -140px; right: -100px;
+animation: drift2 26s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+to { transform: translate(60px, 40px); }
+}
+@keyframes drift2 {
+to { transform: translate(-50px, -30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+.bg-glow .g1, .bg-glow .g2 { animation: none; }
+}
+a { color: var(--get); text-decoration: none; }
+a:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--get); outline-offset: 3px; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.sheet { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+/* ---------- TOP BAR ---------- */
+.topbar {
+border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+background: rgba(18, 21, 27, 0.92);
+backdrop-filter: blur(6px);
+z-index: 10;
+}
+.topbar-inner {
+max-width: 780px;
+margin: 0 auto;
+padding: 16px 28px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+.base-url {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.78rem;
+color: var(--muted);
+}
+.nav-pills {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+}
+.nav-pills a {
+position: relative;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.74rem;
+color: var(--muted);
+display: inline-flex;
+gap: 5px;
+align-items: baseline;
+padding-bottom: 3px;
+}
+.nav-pills a::after {
+content: '';
+position: absolute;
+left: 0; bottom: 0;
+height: 1px;
+width: 0;
+background: currentColor;
+transition: width 0.25s ease;
+}
+.nav-pills a:hover::after { width: 100%; }
+.nav-pills a:hover { color: var(--ink); }
+.nav-pills .m-get { color: var(--get); font-weight: 600; }
+.nav-pills .m-post { color: var(--post); font-weight: 600; }
+/* ---------- HERO ---------- */
+.hero { padding: 64px 0 48px 0; }
+.hero-top {
+display: flex;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+.avatar {
+width: 84px;
+height: 84px;
+border-radius: 50%;
+object-fit: cover;
+border: 1px solid var(--border);
+filter: grayscale(1);
+flex-shrink: 0;
+}
+.cmd-line {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.88rem;
+color: var(--muted);
+margin-bottom: 22px;
+}
+.cursor {
+display: inline-block;
+animation: blink 1s step-end infinite;
+color: var(--get);
+}
+@keyframes blink { 50% { opacity: 0; } }
+.hero-name {
+font-size: clamp(2.2rem, 5.6vw, 3.2rem);
+font-weight: 700;
+line-height: 1.1;
+}
+.hero-role {
+margin-top: 8px;
+font-size: 1.1rem;
+color: var(--get);
+font-weight: 500;
+}
+.hero-pitch {
+margin-top: 16px;
+max-width: 56ch;
+color: var(--muted);
+font-size: 1rem;
+}
+.status-line {
+margin-top: 24px;
+display: flex;
+align-items: center;
+gap: 8px;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.78rem;
+color: var(--muted);
+}
+.dot {
+position: relative;
+width: 7px; height: 7px; border-radius: 50%;
+background: var(--status-ok);
+}
+.dot::after {
+content: '';
+position: absolute;
+inset: -6px;
+border-radius: 50%;
+border: 1px solid var(--status-ok);
+animation: ping 2.2s ease-out infinite;
+}
+@keyframes ping {
+0% { transform: scale(0.6); opacity: 0.8; }
+100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+.dot::after { animation: none; display: none; }
+}
+.quicklinks {
+margin-top: 22px;
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.82rem;
+}
+/* ---------- ENDPOINT SECTIONS ---------- */
+.endpoint { padding: 44px 0; scroll-margin-top: 70px; }
+.endpoint-head {
+display: flex;
+align-items: baseline;
+gap: 10px;
+margin-bottom: 16px;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.92rem;
+}
+.method { font-weight: 600; }
+.method.get { color: var(--get); }
+.method.post { color: var(--post); }
+.path { color: var(--ink); }
+.leader {
+flex: 1;
+border-bottom: 1px dotted var(--border);
+margin: 0 4px;
+transform: translateY(-4px);
+}
+.response-panel {
+position: relative;
+background: var(--panel);
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 24px 26px;
+opacity: 0;
+transform: translateY(6px);
+transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease;
+}
+.response-panel.loaded {
+opacity: 1;
+transform: translateY(0);
+}
+.endpoint[data-accent="get"] .response-panel.loaded { border-color: rgba(95, 168, 227, 0.35); }
+.endpoint[data-accent="post"] .response-panel.loaded { border-color: rgba(95, 191, 128, 0.35); }
+.status {
+font-size: 0.78rem;
+transition: opacity 0.2s ease;
+}
+.status.ok { color: var(--status-ok); }
+.status.pending { color: var(--warn); }
+.status.loading { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+.response-panel { opacity: 1; transform: none; transition: none; }
+}
+.response-panel .brace {
+position: absolute;
+font-family: 'IBM Plex Mono', monospace;
+color: var(--border);
+font-size: 1.4rem;
+line-height: 1;
+}
+.brace.top { top: 10px; left: 12px; }
+.brace.bottom { bottom: 10px; right: 12px; }
+.response-panel p { max-width: 60ch; color: var(--ink); }
+.response-panel p + p { margin-top: 12px; }
+.field-key {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.76rem;
+color: var(--muted);
+margin-bottom: 8px;
+display: block;
+}
+/* ---------- SKILLS ---------- */
+.skills-fields { display: grid; gap: 20px; }
+.skills-fields .field + .field { margin-top: 4px; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.78rem;
+border: 1px solid var(--border);
+padding: 4px 10px;
+border-radius: 4px;
+color: var(--ink);
+background: rgba(255,255,255,0.02);
+transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.tag:hover {
+border-color: var(--get);
+transform: translateY(-1px);
+}
+/* ---------- PROJECTS ---------- */
+.project-item { border-radius: 5px; padding: 10px; margin: -10px; transition: background 0.2s ease; }
+.project-item:hover { background: rgba(255,255,255,0.025); }
+.project-item + .project-item { margin-top: 16px; padding-top: 26px; border-top: 1px dashed var(--border); }
+.project-index {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.76rem;
+color: var(--get);
+margin-bottom: 6px;
+display: block;
+}
+.project-name { font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
+.project-desc { color: var(--muted); max-width: 58ch; margin-bottom: 12px; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.project-links {
+display: flex;
+gap: 16px;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.8rem;
+}
+/* ---------- EXPERIENCE ---------- */
+.exp-item + .exp-item { margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--border); }
+.exp-head {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 6px;
+margin-bottom: 6px;
+}
+.exp-title { font-weight: 600; }
+.exp-period {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.78rem;
+color: var(--muted);
+}
+.exp-notes { color: var(--muted); max-width: 58ch; }
+/* ---------- CONTACT ---------- */
+.request-body { position: relative; }
+.contact-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 18px;
+}
+.contact-field .field-key { margin-bottom: 4px; }
+.contact-field a, .contact-field span.value { font-size: 0.98rem; color: var(--ink); }
+.contact-field a:hover { color: var(--get); }
+footer.foot {
+padding: 40px 0 60px 0;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 0.76rem;
+color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+.cursor { animation: none; }
+}
+@media (max-width: 600px) {
+.sheet, .topbar-inner { padding-left: 18px; padding-right: 18px; }
+.leader { display: none; }
+.hero-top { flex-direction: column; align-items: flex-start; }
+}
 </style>
 </head>
 <body>
-
 <div class="bg-glow"><span class="g1"></span><span class="g2"></span></div>
-
 <div class="topbar">
-  <div class="topbar-inner">
-    <span class="base-url"><!-- EDIT: your domain or name --> yourname.dev</span>
-    <nav class="nav-pills">
-      <a href="#about"><span class="m-get">GET</span>/about</a>
-      <a href="#skills"><span class="m-get">GET</span>/skills</a>
-      <a href="#projects"><span class="m-get">GET</span>/projects</a>
-      <a href="#experience"><span class="m-get">GET</span>/experience</a>
-      <a href="#contact"><span class="m-post">POST</span>/contact</a>
-    </nav>
-  </div>
+<div class="topbar-inner">
+<span class="base-url"><!-- EDIT: your domain or name --> yourname.dev</span>
+<nav class="nav-pills">
+<a href="#about"><span class="m-get">GET</span>/about</a>
+<a href="#skills"><span class="m-get">GET</span>/skills</a>
+<a href="#projects"><span class="m-get">GET</span>/projects</a>
+<a href="#experience"><span class="m-get">GET</span>/experience</a>
+<a href="#contact"><span class="m-post">POST</span>/contact</a>
+</nav>
 </div>
-
+</div>
 <div class="sheet">
 
-  <!-- ============ ME ============ -->
-  <section class="me">
-    <div class="cmd-line">$ curl yourname.dev/api/profile<span class="cursor">_</span></div>
+<!-- ============ ME ============ -->
+<section class="hero">
+<div class="hero-top">
+<img class="avatar" src="profile.jpg" alt="Joosa Lind">
+<div>
+<div class="cmd-line">$ curl yourname.dev/api/profile<span class="cursor">_</span></div>
+<h1 class="hero-name">Joosa Lind</h1>
+<p class="hero-role">Student</p>
+</div>
+</div>
+<p class="hero-pitch" style="margin-top: 20px;">
+I am a 3rd year student at Tampere University.
+</p>
+<div class="status-line"><span class="dot"></span> connection established — 200 OK</div>
+<div class="quicklinks">
+<a href="mailto:joosa.p.lind@gmail.com">[ joosa.p.lind@gmail.com ]</a>
+<a href="https://github.com/Jooosa" target="_blank" rel="noopener">[ Jooosa ]</a>
+<a href="https://www.linkedin.com/in/joosa-lind-437854323" target="_blank" rel="noopener">[ linkedin ]</a>
+</div>
+</section>
 
-    <h1 class="me-name">Joosa Lind</h1>
-    <p class="me-role">Student</p>
-    <p class="me-pitch">
-      I am a 3rd year student at Tampere University.
-    </p>
+<!-- ============ ABOUT ============ -->
+<section id="about" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/about</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<p>I am new to all this, but I will surely make up for it with my motivation and fast learning speed.</p>
+<p>Currently looking for trainee positions.</p>
+<span class="brace bottom">}</span>
+</div>
+</section>
 
-    <div class="status-line"><span class="dot"></span> connection established — 200 OK</div>
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/skills</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<div class="skills-fields">
+<div class="field">
+<span class="field-key">languages:</span>
+<div class="tag-list">
+<span class="tag">Python</span>
+<span class="tag">C++</span>
+<span class="tag">HTML</span>
+<span class="tag">SQL</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">tools:</span>
+<div class="tag-list">
+<span class="tag">FastAPI</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">practice:</span>
+<div class="tag-list">
+<span class="tag">Code review</span>
+<span class="tag">System design</span>
+<span class="tag">Learning</span>
+</div>
+</div>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
 
-    <div class="quicklinks">
-      <a href="mailto:you@example.com">[ joosa.p.lind@gmail.com ]</a>
-      <a href="https://github.com/yourhandle" target="_blank" rel="noopener">[ Jooosa ]</a>
-      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">[ www.linkedin.com/in/joosa-lind-437854323 ]</a>
-      <a href="/resume.pdf" target="_blank" rel="noopener">[ - ]</a>
-    </div>
-  </section>
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/projects</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<div class="project-item">
+<span class="project-index">[0]</span>
+<div class="project-name">[WeDe]</div>
+<p class="project-desc">Currently working on this project.</p>
+<div class="project-stack">
+<span class="tag">C++</span>
+<span class="tag">HTML</span>
+<span class="tag">PostgreSQL</span>
+</div>
+<div class="project-links">
+<a href="#" target="_blank" rel="noopener">[ repo ]</a>
+<a href="#" target="_blank" rel="noopener">[ demo ]</a>
+</div>
+</div>
+<div class="project-item">
+<span class="project-index">[1]</span>
+<div class="project-name">[Project Name]</div>
+<p class="project-desc">[Describe what it does and the outcome, one to two sentences.]</p>
+<div class="project-stack">
+<span class="tag">[Tech]</span>
+<span class="tag">[Tech]</span>
+</div>
+<div class="project-links">
+<a href="#" target="_blank" rel="noopener">[ repo ]</a>
+</div>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
 
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="endpoint" data-accent="get">
-    <div class="endpoint-head">
-      <span class="method get">GET</span><span class="path">/about</span>
-      <span class="leader"></span>
-      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
-    </div>
-    <div class="response-panel" data-panel>
-      <span class="brace top">{</span>
-      <p>I am new to all this, but I will surely make up for it with my motivation and fast learning speed.</p>
-      <p>Currently looking for trainee positions.</p>
-      <span class="brace bottom">}</span>
-    </div>
-  </section>
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/experience</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Warehouse Worker, Broman Logistics</span>
+<span class="exp-period">Summer 2025</span>
+</div>
+<p class="exp-notes">Handled incoming goods, operated a forklift, and set the warehouse's all-time record for items received in a single day.</p>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Daycare Substitute, Pilke Daycare Sinipilvi</span>
+<span class="exp-period">Summer 2023</span>
+</div>
+<p class="exp-notes">Cared for and supported children as a substitute; gained experience in reliability, flexibility, and teamwork.</p>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Festival Worker, TAGI ON POP</span>
+<span class="exp-period">Summer 2021</span>
+</div>
+<p class="exp-notes">Assisted in organizing the festival, handling various tasks to ensure smooth event operations.</p>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="endpoint" data-accent="get">
-    <div class="endpoint-head">
-      <span class="method get">GET</span><span class="path">/skills</span>
-      <span class="leader"></span>
-      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
-    </div>
-    <div class="response-panel" data-panel>
-      <span class="brace top">{</span>
-      <div class="skills-fields">
-        <div class="field">
-          <span class="field-key">languages:</span>
-          <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">C++</span>
-            <span class="tag">HTML</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-        <div class="field">
-          <span class="field-key">tools:</span>
-          <div class="tag-list">
-            <span class="tag">FastAPI</span>
-          </div>
-        </div>
-        <div class="field">
-          <span class="field-key">practice:</span>
-          <!-- EDIT: process/soft skills -->
-          <div class="tag-list">
-            <span class="tag">Code review</span>
-            <span class="tag">System design</span>
-            <span class="tag">Learning</span>
-          </div>
-        </div>
-      </div>
-      <span class="brace bottom">}</span>
-    </div>
-  </section>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="endpoint" data-accent="post">
+<div class="endpoint-head">
+<span class="method post">POST</span><span class="path">/contact</span>
+<span class="leader"></span>
+<span class="status pending">awaiting request</span>
+</div>
+<div class="response-panel request-body">
+<span class="brace top">{</span>
+<p style="color: var(--muted); max-width: 52ch; margin-bottom: 18px;">
+Open to any trainee positions.
+</p>
+<div class="contact-grid">
+<div class="contact-field">
+<span class="field-key">email:</span>
+<a href="mailto:joosa.p.lind@gmail.com">joosa.p.lind@gmail.com</a>
+</div>
+<div class="contact-field">
+<span class="field-key">github:</span>
+<a href="https://github.com/Jooosa" target="_blank" rel="noopener">github.com/Jooosa</a>
+</div>
+<div class="contact-field">
+<span class="field-key">linkedin:</span>
+<a href="https://www.linkedin.com/in/joosa-lind-437854323" target="_blank" rel="noopener">linkedin.com/in/joosa-lind-437854323</a>
+</div>
+<div class="contact-field">
+<span class="field-key">location:</span>
+<span class="value">Tampere</span>
+</div>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="endpoint" data-accent="get">
-    <div class="endpoint-head">
-      <span class="method get">GET</span><span class="path">/projects</span>
-      <span class="leader"></span>
-      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
-    </div>
-    <div class="response-panel" data-panel>
-      <span class="brace top">{</span>
-
-      <div class="project-item">
-        <span class="project-index">[0]</span>
-        <div class="project-name">[WeDe]</div>
-        <p class="project-desc">Currently working on this project.</p>
-        <div class="project-stack">
-          <span class="tag">C++</span>
-          <span class="tag">HTML</span>
-          <span class="tag">PostgreSQL</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank" rel="noopener">[ repo ]</a>
-          <a href="#" target="_blank" rel="noopener">[ demo ]</a>
-        </div>
-      </div>
-
-      <div class="project-item">
-        <span class="project-index">[1]</span>
-        <div class="project-name">[Project Name]</div>
-        <p class="project-desc">[Describe what it does and the outcome, one to two sentences.]</p>
-        <div class="project-stack">
-          <span class="tag">[Tech]</span>
-          <span class="tag">[Tech]</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank" rel="noopener">[ repo ]</a>
-        </div>
-      </div>
-
-      <span class="brace bottom">}</span>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="endpoint" data-accent="get">
-    <div class="endpoint-head">
-      <span class="method get">GET</span><span class="path">/experience</span>
-      <span class="leader"></span>
-      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
-    </div>
-    <div class="response-panel" data-panel>
-      <span class="brace top">{</span>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <span class="exp-title">-, [Company]</span>
-          <span class="exp-period"> — </span>
-        </div>
-        <p class="exp-notes">Do not have experience as of yet.</p>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <span class="exp-title">-, [Company]</span>
-          <span class="exp-period">-</span>
-        </div>
-        <p class="exp-notes">[Scope of the role, plus one concrete result.]</p>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <span class="exp-title">-, [Company]</span>
-          <span class="exp-period">—</span>
-        </div>
-        <p class="exp-notes">[Scope of the role, plus one concrete result.]</p>
-      </div>
-
-      <span class="brace bottom">}</span>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="endpoint" data-accent="post">
-    <div class="endpoint-head">
-      <span class="method post">POST</span><span class="path">/contact</span>
-      <span class="leader"></span>
-      <span class="status pending">awaiting request</span>
-    </div>
-    <div class="response-panel request-body">
-      <span class="brace top">{</span>
-      <p style="color: var(--muted); max-width: 52ch; margin-bottom: 18px;">
-        <!-- EDIT: one line inviting contact -->
-        Open to any trainee positions.      </p>
-      <div class="contact-grid">
-        <div class="contact-field">
-          <span class="field-key">email:</span>
-          <a href="mailto:you@example.com">you@example.com</a>
-        </div>
-        <div class="contact-field">
-          <span class="field-key">github:</span>
-          <a href="https://github.com/yourhandle" target="_blank" rel="noopener">github.com/yourhandle</a>
-        </div>
-        <div class="contact-field">
-          <span class="field-key">linkedin:</span>
-          <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">linkedin.com/in/yourhandle</a>
-        </div>
-        <div class="contact-field">
-          <span class="field-key">location:</span>
-          <span class="value">Tampere</span>
-        </div>
-      </div>
-      <span class="brace bottom">}</span>
-    </div>
-  </section>
-
-  <footer class="foot">// build: 2026 — last deployed by [Joosa Lind]</footer>
+<footer class="foot">// build: 2026 — last deployed by Joosa Lind</footer>
 
 </div>
 
 <script>
-  // Each endpoint section "loads" its response the first time it scrolls
-  // into view — mimics a real request completing, only fires once per section.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const panels = document.querySelectorAll('.response-panel[data-panel]');
-
-  if (reduceMotion) {
-    panels.forEach(panel => {
-      panel.classList.add('loaded');
-      const status = panel.closest('.endpoint').querySelector('.status[data-status]');
-      if (status) {
-        status.textContent = status.dataset.text;
-        status.classList.remove('loading');
-        status.classList.add(status.dataset.status);
-      }
-    });
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const panel = entry.target;
-        const status = panel.closest('.endpoint').querySelector('.status[data-status]');
-        const delay = 260 + Math.random() * 240;
-        setTimeout(() => {
-          panel.classList.add('loaded');
-          if (status) {
-            status.textContent = status.dataset.text;
-            status.classList.remove('loading');
-            status.classList.add(status.dataset.status);
-          }
-        }, delay);
-        observer.unobserve(panel);
-      });
-    }, { threshold: 0.2 });
-
-    panels.forEach(panel => observer.observe(panel));
-  }
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panels = document.querySelectorAll('.response-panel[data-panel]');
+if (reduceMotion) {
+panels.forEach(panel => {
+panel.classList.add('loaded');
+const status = panel.closest('.endpoint').querySelector('.status[data-status]');
+if (status) {
+status.textContent = status.dataset.text;
+status.classList.remove('loading');
+status.classList.add(status.dataset.status);
+}
+});
+} else {
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+const panel = entry.target;
+const status = panel.closest('.endpoint').querySelector('.status[data-status]');
+const delay = 260 + Math.random() * 240;
+setTimeout(() => {
+panel.classList.add('loaded');
+if (status) {
+status.textContent = status.dataset.text;
+status.classList.remove('loading');
+status.classList.add(status.dataset.status);
+}
+}, delay);
+observer.unobserve(panel);
+});
+}, { threshold: 0.2 });
+panels.forEach(panel => observer.observe(panel));
+}
 </script>
 
 </body>
