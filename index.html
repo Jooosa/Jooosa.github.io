@@ -7,18 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!--
-  ============================================================
-  HOW TO EDIT THIS FILE
-  ============================================================
-  Search for "EDIT:" comments to find every spot to swap in
-  your own info — name, links, projects, jobs, skills.
 
-  Concept: the portfolio reads like a live API — each section
-  is a request/response pair (GET /about, GET /projects, etc).
-  Feel free to reorder or drop sections; each is self-contained.
-  ============================================================
--->
 
 <style>
   :root {
@@ -37,11 +26,56 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
     color: var(--ink);
     font-family: 'Space Grotesk', sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bg-glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.16;
+  }
+
+  .bg-glow .g1 {
+    width: 420px; height: 420px;
+    background: var(--get);
+    top: -120px; left: -80px;
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+
+  .bg-glow .g2 {
+    width: 380px; height: 380px;
+    background: var(--post);
+    bottom: -140px; right: -100px;
+    animation: drift2 26s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    to { transform: translate(60px, 40px); }
+  }
+  @keyframes drift2 {
+    to { transform: translate(-50px, -30px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-glow .g1, .bg-glow .g2 { animation: none; }
   }
 
   a { color: var(--get); text-decoration: none; }
@@ -87,14 +121,27 @@
   }
 
   .nav-pills a {
+    position: relative;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.74rem;
     color: var(--muted);
     display: inline-flex;
     gap: 5px;
     align-items: baseline;
+    padding-bottom: 3px;
   }
 
+  .nav-pills a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.25s ease;
+  }
+
+  .nav-pills a:hover::after { width: 100%; }
   .nav-pills a:hover { color: var(--ink); }
   .nav-pills .m-get { color: var(--get); font-weight: 600; }
   .nav-pills .m-post { color: var(--post); font-weight: 600; }
@@ -149,9 +196,27 @@
   }
 
   .dot {
+    position: relative;
     width: 7px; height: 7px; border-radius: 50%;
     background: var(--status-ok);
-    box-shadow: 0 0 0 3px rgba(95, 191, 128, 0.15);
+  }
+
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--status-ok);
+    animation: ping 2.2s ease-out infinite;
+  }
+
+  @keyframes ping {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot::after { animation: none; display: none; }
   }
 
   .quicklinks {
@@ -189,16 +254,35 @@
     transform: translateY(-4px);
   }
 
-  .status { font-size: 0.78rem; }
-  .status.ok { color: var(--status-ok); }
-  .status.pending { color: var(--warn); }
-
   .response-panel {
     position: relative;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 24px 26px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease;
+  }
+
+  .response-panel.loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .endpoint[data-accent="get"] .response-panel.loaded { border-color: rgba(95, 168, 227, 0.35); }
+  .endpoint[data-accent="post"] .response-panel.loaded { border-color: rgba(95, 191, 128, 0.35); }
+
+  .status {
+    font-size: 0.78rem;
+    transition: opacity 0.2s ease;
+  }
+  .status.ok { color: var(--status-ok); }
+  .status.pending { color: var(--warn); }
+  .status.loading { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .response-panel { opacity: 1; transform: none; transition: none; }
   }
 
   .response-panel .brace {
@@ -237,11 +321,19 @@
     border-radius: 4px;
     color: var(--ink);
     background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .tag:hover {
+    border-color: var(--get);
+    transform: translateY(-1px);
   }
 
   /* ---------- PROJECTS ---------- */
 
-  .project-item + .project-item { margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--border); }
+  .project-item { border-radius: 5px; padding: 10px; margin: -10px; transition: background 0.2s ease; }
+  .project-item:hover { background: rgba(255,255,255,0.025); }
+  .project-item + .project-item { margin-top: 16px; padding-top: 26px; border-top: 1px dashed var(--border); }
 
   .project-index {
     font-family: 'IBM Plex Mono', monospace;
@@ -319,6 +411,8 @@
 </head>
 <body>
 
+<div class="bg-glow"><span class="g1"></span><span class="g2"></span></div>
+
 <div class="topbar">
   <div class="topbar-inner">
     <span class="base-url"><!-- EDIT: your domain or name --> yourname.dev</span>
@@ -357,13 +451,13 @@
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section id="about" class="endpoint">
+  <section id="about" class="endpoint" data-accent="get">
     <div class="endpoint-head">
       <span class="method get">GET</span><span class="path">/about</span>
       <span class="leader"></span>
-      <span class="status ok">200 OK</span>
+      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
     </div>
-    <div class="response-panel">
+    <div class="response-panel" data-panel>
       <span class="brace top">{</span>
       <!-- EDIT: 2-3 sentences, skip resume-speak, add one specific human detail -->
       <p>I got into backend work because I liked the idea that most of the job is invisible — if I'm doing it right, nobody ever notices. Outside of work I'm slowly building a home automation setup that has, so far, mostly automated the process of debugging itself.</p>
@@ -373,13 +467,13 @@
   </section>
 
   <!-- ============ SKILLS ============ -->
-  <section id="skills" class="endpoint">
+  <section id="skills" class="endpoint" data-accent="get">
     <div class="endpoint-head">
       <span class="method get">GET</span><span class="path">/skills</span>
       <span class="leader"></span>
-      <span class="status ok">200 OK</span>
+      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
     </div>
-    <div class="response-panel">
+    <div class="response-panel" data-panel>
       <span class="brace top">{</span>
       <div class="skills-fields">
         <div class="field">
@@ -418,13 +512,13 @@
   </section>
 
   <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="endpoint">
+  <section id="projects" class="endpoint" data-accent="get">
     <div class="endpoint-head">
       <span class="method get">GET</span><span class="path">/projects</span>
       <span class="leader"></span>
-      <span class="status ok">200 OK</span>
+      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
     </div>
-    <div class="response-panel">
+    <div class="response-panel" data-panel>
       <span class="brace top">{</span>
 
       <!-- EDIT: duplicate .project-item for each project (2-4 total) -->
@@ -461,13 +555,13 @@
   </section>
 
   <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="endpoint">
+  <section id="experience" class="endpoint" data-accent="get">
     <div class="endpoint-head">
       <span class="method get">GET</span><span class="path">/experience</span>
       <span class="leader"></span>
-      <span class="status ok">200 OK</span>
+      <span class="status loading" data-status="ok" data-text="200 OK">…</span>
     </div>
-    <div class="response-panel">
+    <div class="response-panel" data-panel>
       <span class="brace top">{</span>
 
       <!-- EDIT: one .exp-item per role, most recent first -->
@@ -500,7 +594,7 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section id="contact" class="endpoint">
+  <section id="contact" class="endpoint" data-accent="post">
     <div class="endpoint-head">
       <span class="method post">POST</span><span class="path">/contact</span>
       <span class="leader"></span>
@@ -537,6 +631,45 @@
   <footer class="foot">// build: 2026 — last deployed by [YOUR NAME]</footer>
 
 </div>
+
+<script>
+  // Each endpoint section "loads" its response the first time it scrolls
+  // into view — mimics a real request completing, only fires once per section.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const panels = document.querySelectorAll('.response-panel[data-panel]');
+
+  if (reduceMotion) {
+    panels.forEach(panel => {
+      panel.classList.add('loaded');
+      const status = panel.closest('.endpoint').querySelector('.status[data-status]');
+      if (status) {
+        status.textContent = status.dataset.text;
+        status.classList.remove('loading');
+        status.classList.add(status.dataset.status);
+      }
+    });
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const panel = entry.target;
+        const status = panel.closest('.endpoint').querySelector('.status[data-status]');
+        const delay = 260 + Math.random() * 240;
+        setTimeout(() => {
+          panel.classList.add('loaded');
+          if (status) {
+            status.textContent = status.dataset.text;
+            status.classList.remove('loading');
+            status.classList.add(status.dataset.status);
+          }
+        }, delay);
+        observer.unobserve(panel);
+      });
+    }, { threshold: 0.2 });
+
+    panels.forEach(panel => observer.observe(panel));
+  }
+</script>
 
 </body>
 </html>
