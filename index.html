@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joosa Lind — Portfolio</title>
+<meta name="description" content="Joosa Lind, third-year Computer Science student at Tampere University, open to trainee positions.">
+<meta property="og:title" content="Joosa Lind — Portfolio">
+<meta property="og:description" content="Third-year Computer Science student at Tampere University, open to trainee positions.">
+<meta property="og:image" content="https://jooosa.github.io/profile.jpg">
+<meta property="og:url" content="https://jooosa.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +102,7 @@ color: var(--muted);
 }
 .nav-pills {
 display: flex;
-gap: 14px;
+gap: 10px;
 flex-wrap: wrap;
 }
 .nav-pills a {
@@ -308,6 +313,11 @@ gap: 16px;
 font-family: 'IBM Plex Mono', monospace;
 font-size: 0.8rem;
 }
+.project-shot { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 5px; margin: 4px 0 14px 0; }
+.points { max-width: 60ch; color: var(--muted); padding-left: 18px; margin: 10px 0 14px 0; }
+.points li + li { margin-top: 4px; }
+.quote { border-left: 2px solid var(--post); padding-left: 14px; margin-top: 14px; }
+.quote cite { display: block; margin-top: 4px; font-style: normal; font-size: 0.86rem; color: var(--muted); }
 /* ---------- EXPERIENCE ---------- */
 .exp-item + .exp-item { margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--border); }
 .exp-head {
@@ -348,6 +358,7 @@ color: var(--muted);
 .leader { display: none; }
 .hero-top { flex-direction: column; align-items: flex-start; }
 .endpoint { scroll-margin-top: 90px; }
+.nav-pills .m-get, .nav-pills .m-post { display: none; }
 }
 </style>
 </head>
@@ -358,9 +369,10 @@ color: var(--muted);
 <span class="base-url">jooosa.github.io</span>
 <nav class="nav-pills">
 <a href="#about"><span class="m-get">GET</span>/about</a>
-<a href="#skills"><span class="m-get">GET</span>/skills</a>
 <a href="#projects"><span class="m-get">GET</span>/projects</a>
 <a href="#experience"><span class="m-get">GET</span>/experience</a>
+<a href="#skills"><span class="m-get">GET</span>/skills</a>
+<a href="#education"><span class="m-get">GET</span>/education</a>
 <a href="#contact"><span class="m-post">POST</span>/contact</a>
 </nav>
 </div>
@@ -374,16 +386,16 @@ color: var(--muted);
 <div>
 <div class="cmd-line">$ curl jooosa.github.io/api/profile<span class="cursor">_</span></div>
 <h1 class="hero-name">Joosa Lind</h1>
-<p class="hero-role">Student</p>
+<p class="hero-role">Computer Science student</p>
 </div>
 </div>
 <p class="hero-pitch" style="margin-top: 20px;">
-I am a 3rd year student at Tampere University.
+Third-year student at Tampere University. I design and build app interfaces, most recently for the start-up WeDe.
 </p>
-<div class="status-line"><span class="dot"></span> connection established — 200 OK</div>
+<div class="status-line"><span class="dot"></span> open to trainee positions — 200 OK</div>
 <div class="quicklinks">
 <a href="mailto:joosa.p.lind@gmail.com">[ joosa.p.lind@gmail.com ]</a>
-<a href="https://github.com/Jooosa" target="_blank" rel="noopener">[ Jooosa ]</a>
+<a href="https://github.com/Jooosa" target="_blank" rel="noopener">[ github ]</a>
 <a href="https://www.linkedin.com/in/joosa-lind-437854323" target="_blank" rel="noopener">[ linkedin ]</a>
 </div>
 </section>
@@ -397,46 +409,8 @@ I am a 3rd year student at Tampere University.
 </div>
 <div class="response-panel" data-panel>
 <span class="brace top">{</span>
-<p>I am new to all this, but I will surely make up for it with my motivation and fast learning speed.</p>
-<p>Currently looking for trainee positions.</p>
-<span class="brace bottom">}</span>
-</div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section id="skills" class="endpoint" data-accent="get">
-<div class="endpoint-head">
-<span class="method get">GET</span><span class="path">/skills</span>
-<span class="leader"></span>
-<span class="status loading" data-status="ok" data-text="200 OK">…</span>
-</div>
-<div class="response-panel" data-panel>
-<span class="brace top">{</span>
-<div class="skills-fields">
-<div class="field">
-<span class="field-key">languages:</span>
-<div class="tag-list">
-<span class="tag">Python</span>
-<span class="tag">C++</span>
-<span class="tag">HTML</span>
-<span class="tag">SQL</span>
-</div>
-</div>
-<div class="field">
-<span class="field-key">tools:</span>
-<div class="tag-list">
-<span class="tag">FastAPI</span>
-</div>
-</div>
-<div class="field">
-<span class="field-key">practice:</span>
-<div class="tag-list">
-<span class="tag">Code review</span>
-<span class="tag">System design</span>
-<span class="tag">Learning</span>
-</div>
-</div>
-</div>
+<p>I am an efficient, reliable and proactive team player. I learn new technologies, systems and ways of working quickly, get along with everyone and handle stress well.</p>
+<p>Currently looking for trainee positions. Outside work: gym, jogging and reading.</p>
 <span class="brace bottom">}</span>
 </div>
 </section>
@@ -451,13 +425,43 @@ I am a 3rd year student at Tampere University.
 <div class="response-panel" data-panel>
 <span class="brace top">{</span>
 <div class="project-item">
-<span class="project-index">[0]</span>
-<div class="project-name">WeDe</div>
-<p class="project-desc">Currently working on this project.</p>
+<span class="project-index">[0] 09/2026 – 12/2026</span>
+<h2 class="project-name">WeDe (We Deliver)</h2>
+<p class="project-desc">An app for an early-stage start-up. I worked on it for more than 115 hours as a junior frontend developer.</p>
+<ul class="points">
+<li>Designed the first user interfaces in Figma: sign-up and sign-in, the visual identity and the courier flow.</li>
+<li>Built sign-up and sign-in, route posting and the “Show all routes” view.</li>
+<li>Researched and chose the password authentication process.</li>
+<li>Took part in refactoring and unit testing.</li>
+</ul>
 <div class="project-stack">
-<span class="tag">C++</span>
-<span class="tag">HTML</span>
-<span class="tag">PostgreSQL</span>
+<span class="tag">TypeScript</span>
+<span class="tag">React Native</span>
+<span class="tag">Expo</span>
+<span class="tag">Figma</span>
+</div>
+<blockquote class="quote">
+<p>“Joosa Lind demonstrated an exceptional work ethic and a deep commitment to the success and development of the project.”</p>
+<cite>Antti Uski, PhD (Education), EMBA, WeDe Project Client</cite>
+</blockquote>
+</div>
+<div class="project-item">
+<span class="project-index">[1] in development</span>
+<h2 class="project-name">Forgebound</h2>
+<img class="project-shot" src="forgebound.jpg" width="1200" height="628" loading="lazy" alt="Two giant stone smiths above the glowing Great Door of Frosthold, a snowy mountain city in the game">
+<p class="project-desc">A multiplayer blacksmith RPG on Roblox. Players mine ore, then heat, hammer, quench and sharpen the weapon they take into battle.</p>
+<ul class="points">
+<li>I direct the game design and visual style, set the gameplay requirements and review builds through playtesting.</li>
+<li>I use Codex and Claude to help implement systems, iterate on models and run tests.</li>
+</ul>
+<div class="project-stack">
+<span class="tag">Roblox Studio</span>
+<span class="tag">Luau</span>
+<span class="tag">Blender</span>
+<span class="tag">Python</span>
+</div>
+<div class="project-links">
+<a href="https://github.com/Jooosa/Forgebound-Showcase" target="_blank" rel="noopener">[ case study ]</a>
 </div>
 </div>
 <span class="brace bottom">}</span>
@@ -475,24 +479,132 @@ I am a 3rd year student at Tampere University.
 <span class="brace top">{</span>
 <div class="exp-item">
 <div class="exp-head">
-<span class="exp-title">Warehouse Worker, Broman Logistics</span>
-<span class="exp-period">Summer 2025</span>
+<span class="exp-title">Junior Developer / Frontend Developer, WeDe</span>
+<span class="exp-period">09/2026 – 12/2026</span>
 </div>
-<p class="exp-notes">Handled incoming goods, operated a forklift, and set the warehouse's all-time record for items received in a single day.</p>
+<p class="exp-notes">Start-up project: interface design in Figma and frontend development. See <a href="#projects">/projects</a>.</p>
 </div>
 <div class="exp-item">
 <div class="exp-head">
-<span class="exp-title">Daycare Substitute, Pilke Daycare Sinipilvi</span>
+<span class="exp-title">Warehouse Worker, Broman Logistics</span>
+<span class="exp-period">Summer 2025 &amp; 2026</span>
+</div>
+<p class="exp-notes">Received and shelved goods, drove a forklift and worked with drivers to keep to schedule. Set the warehouse's all-time record for goods received in a single day.</p>
+<blockquote class="quote">
+<p>“We are happy to recommend Joosa as a good employee who has also worked with great efficiency.”</p>
+<cite>Michaela Lappalainen, Personalhuset Staffing Group Oy</cite>
+</blockquote>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">NCO Course – Squad Leader, Upinniemi coastal brigade</span>
+<span class="exp-period">2023 – 2024</span>
+</div>
+<p class="exp-notes">Served as a corporal and squad leader during conscription. Developed responsibility, organisation, leadership and initiative.</p>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Early Childhood Education Substitute, Pilke Daycare Sinipilvi</span>
 <span class="exp-period">Summer 2023</span>
 </div>
-<p class="exp-notes">Cared for and supported children as a substitute; gained experience in reliability, flexibility, and teamwork.</p>
+<p class="exp-notes">Cared for and supported children. Strengthened my reliability, flexibility and teamwork.</p>
 </div>
 <div class="exp-item">
 <div class="exp-head">
 <span class="exp-title">Festival Worker, TAGI ON POP</span>
 <span class="exp-period">Summer 2021</span>
 </div>
-<p class="exp-notes">Assisted in organizing the festival, handling various tasks to ensure smooth event operations.</p>
+<p class="exp-notes">Helped with event arrangements and made sure the event ran smoothly.</p>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/skills</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<div class="skills-fields">
+<div class="field">
+<span class="field-key">programming:</span>
+<div class="tag-list">
+<span class="tag">Python</span>
+<span class="tag">C++</span>
+<span class="tag">TypeScript</span>
+<span class="tag">SQLite</span>
+<span class="tag">HTML</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">tools:</span>
+<div class="tag-list">
+<span class="tag">Linux</span>
+<span class="tag">GitHub</span>
+<span class="tag">Expo</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">design &amp; office:</span>
+<div class="tag-list">
+<span class="tag">Figma</span>
+<span class="tag">Canva</span>
+<span class="tag">MS Office</span>
+<span class="tag">AI tools</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">spoken languages:</span>
+<div class="tag-list">
+<span class="tag">Finnish: native</span>
+<span class="tag">English: very good</span>
+<span class="tag">Swedish: basic</span>
+</div>
+</div>
+<div class="field">
+<span class="field-key">also:</span>
+<div class="tag-list">
+<span class="tag">Driving licence B</span>
+<span class="tag">Forklift</span>
+</div>
+</div>
+</div>
+<span class="brace bottom">}</span>
+</div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education" class="endpoint" data-accent="get">
+<div class="endpoint-head">
+<span class="method get">GET</span><span class="path">/education</span>
+<span class="leader"></span>
+<span class="status loading" data-status="ok" data-text="200 OK">…</span>
+</div>
+<div class="response-panel" data-panel>
+<span class="brace top">{</span>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Tampere University</span>
+<span class="exp-period">2024 –</span>
+</div>
+<p class="exp-notes">Computer Science, third year.</p>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Viherlaakso High School</span>
+<span class="exp-period">2023</span>
+</div>
+<p class="exp-notes">Matriculation examination.</p>
+</div>
+<div class="exp-item">
+<div class="exp-head">
+<span class="exp-title">Certificates</span>
+</div>
+<p class="exp-notes">Google AI. Generative AI for Software Developers.</p>
 </div>
 <span class="brace bottom">}</span>
 </div>
@@ -566,7 +678,7 @@ status.classList.add(status.dataset.status);
 }, delay);
 observer.unobserve(panel);
 });
-}, { threshold: 0.2 });
+}, { threshold: 0.05 });
 panels.forEach(panel => observer.observe(panel));
 }
 </script>
