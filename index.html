@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Joosa Lind] — Portfolio</title>
+<title>Joosa Lind — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -347,6 +347,7 @@ color: var(--muted);
 .sheet, .topbar-inner { padding-left: 18px; padding-right: 18px; }
 .leader { display: none; }
 .hero-top { flex-direction: column; align-items: flex-start; }
+.endpoint { scroll-margin-top: 90px; }
 }
 </style>
 </head>
@@ -354,7 +355,7 @@ color: var(--muted);
 <div class="bg-glow"><span class="g1"></span><span class="g2"></span></div>
 <div class="topbar">
 <div class="topbar-inner">
-<span class="base-url"><!-- EDIT: your domain or name --> yourname.dev</span>
+<span class="base-url">jooosa.github.io</span>
 <nav class="nav-pills">
 <a href="#about"><span class="m-get">GET</span>/about</a>
 <a href="#skills"><span class="m-get">GET</span>/skills</a>
@@ -371,7 +372,7 @@ color: var(--muted);
 <div class="hero-top">
 <img class="avatar" src="profile.jpg" alt="Joosa Lind">
 <div>
-<div class="cmd-line">$ curl yourname.dev/api/profile<span class="cursor">_</span></div>
+<div class="cmd-line">$ curl jooosa.github.io/api/profile<span class="cursor">_</span></div>
 <h1 class="hero-name">Joosa Lind</h1>
 <p class="hero-role">Student</p>
 </div>
@@ -451,28 +452,12 @@ I am a 3rd year student at Tampere University.
 <span class="brace top">{</span>
 <div class="project-item">
 <span class="project-index">[0]</span>
-<div class="project-name">[WeDe]</div>
+<div class="project-name">WeDe</div>
 <p class="project-desc">Currently working on this project.</p>
 <div class="project-stack">
 <span class="tag">C++</span>
 <span class="tag">HTML</span>
 <span class="tag">PostgreSQL</span>
-</div>
-<div class="project-links">
-<a href="#" target="_blank" rel="noopener">[ repo ]</a>
-<a href="#" target="_blank" rel="noopener">[ demo ]</a>
-</div>
-</div>
-<div class="project-item">
-<span class="project-index">[1]</span>
-<div class="project-name">[Project Name]</div>
-<p class="project-desc">[Describe what it does and the outcome, one to two sentences.]</p>
-<div class="project-stack">
-<span class="tag">[Tech]</span>
-<span class="tag">[Tech]</span>
-</div>
-<div class="project-links">
-<a href="#" target="_blank" rel="noopener">[ repo ]</a>
 </div>
 </div>
 <span class="brace bottom">}</span>
@@ -520,7 +505,7 @@ I am a 3rd year student at Tampere University.
 <span class="leader"></span>
 <span class="status pending">awaiting request</span>
 </div>
-<div class="response-panel request-body">
+<div class="response-panel request-body" data-panel>
 <span class="brace top">{</span>
 <p style="color: var(--muted); max-width: 52ch; margin-bottom: 18px;">
 Open to any trainee positions.
